@@ -1,3 +1,5 @@
+# hidden-gem-fashion-hub
+Hidden Gem Fashion Hub Clothing catalogue and WhatsApp odering
 # Hidden Gem Fashion Hub
 
 A Flask + SQLite fashion catalogue with WhatsApp ordering, admin product uploads, weekly featured-admin uploads and a basic customer loyalty-points ledger.

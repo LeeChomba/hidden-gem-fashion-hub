@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Shop | Hidden Gem{% endblock %}{% block content %}
+<section class="page-head"><p class="eyebrow">THE COLLECTION</p><h1>Find your next favourite.</h1><p>Browse available pieces and order directly through WhatsApp.</p></section>
+<form class="searchbar" method="get"><input name="q" value="{{q}}" placeholder="Search clothing..."><select name="category"><option value="">All categories</option>{% for cat in categories %}<option value="{{cat}}" {% if selected==cat %}selected{% endif %}>{{cat}}</option>{% endfor %}</select><button class="btn">Search</button></form>
+{% if products %}<div class="product-grid shop-grid">{% for item in products %}{% include "_product_card.html" %}{% endfor %}</div>{% else %}<div class="empty-feature"><h3>No products found yet.</h3><p>New clothing will be added as photographs and stock details become available.</p></div>{% endif %}
+{% endblock %}

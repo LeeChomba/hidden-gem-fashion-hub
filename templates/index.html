@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">WELCOME TO HIDDEN GEM</p><h1>{{ tagline }}</h1><p>{{ intro }}</p>
+    <div class="actions"><a class="btn" href="{{ url_for('shop') }}">Shop now <span>↗</span></a><a class="btn btn-outline" href="{{ group_link }}" target="_blank" rel="noopener">Join WhatsApp group</a></div>
+  </div>
+  <div class="hero-art"><img src="{{ url_for('static', filename='images/brand-card.png') }}" alt="Hidden Gem Fashion Hub shop interior"></div>
+</section>
+<section class="section intro"><p class="eyebrow">THE HIDDEN GEM EXPERIENCE</p><h2>Style for every day. A gem in every look.</h2><p>{{ intro }}</p></section>
+<section class="section">
+  <div class="section-heading"><div><p class="eyebrow">MEET THE COMMUNITY</p><h2>Admin of the Week</h2></div><span class="pill">WEEKLY FEATURE</span></div>
+  {% if featured %}<article class="featured-card"><div class="feature-image">{% if featured.image %}<img src="{{ url_for('static', filename='uploads/' + featured.image) }}" alt="{{ featured.name }}">{% else %}<div class="placeholder">HIDDEN GEM</div>{% endif %}</div><div><p class="eyebrow">THIS WEEK'S FEATURE</p><h3>{{ featured.name }}</h3><p>{{ featured.bio }}</p><a class="text-link" href="{{ group_link }}" target="_blank">Meet us on WhatsApp ↗</a></div></article>
+  {% else %}<div class="empty-feature"><span>◆</span><h3>Our featured admin will appear here.</h3><p>Check back for the weekly feature.</p></div>{% endif %}
+</section>
+<section class="section"><div class="section-heading"><div><p class="eyebrow">FIND YOUR LOOK</p><h2>Explore categories</h2></div><a class="text-link" href="{{ url_for('shop') }}">View all products ↗</a></div>
+<div class="category-grid">
+  {% for name,slug,desc in [('Men','Men','Everyday essentials and standout looks.'),('Women','Women','Discover styles made to express you.'),('Kids','Kids','Comfortable looks for little stars.'),('Clothe of the Week','Clothe of the Week','A featured look selected this week.')] %}
+  <a class="category-card cat-{{ loop.index }}" href="{{ url_for('shop', category=slug) }}"><div class="category-art"><span>0{{loop.index}}</span><b>◆</b></div><div class="category-info"><div><h3>{{name}}</h3><p>{{desc}}</p></div><span class="circle-arrow">↗</span></div></a>
+  {% endfor %}
+</div></section>
+<section class="section"><div class="section-heading"><div><p class="eyebrow">LATEST ARRIVALS</p><h2>Fresh from Hidden Gem</h2></div><a class="text-link" href="{{ url_for('shop') }}">Explore shop ↗</a></div>
+{% if products %}<div class="product-grid">{% for item in products %}{% include "_product_card.html" %}{% endfor %}</div>{% else %}<div class="empty-feature"><h3>New arrivals are coming.</h3><p>Our clothing photographs and product details will be added as stock is uploaded.</p></div>{% endif %}
+</section>
+<section class="delivery-section" id="delivery"><div><p class="eyebrow">GET YOUR ORDER</p><h2>Delivery & collection</h2><p>{{ delivery }}</p></div><a class="btn btn-light" href="https://wa.me/{{wa_numbers[0]}}?text=Hello%20Hidden%20Gem%2C%20I%20would%20like%20to%20ask%20about%20delivery%20and%20collection." target="_blank">Ask about delivery ↗</a></section>
+<section class="community"><p class="eyebrow">BE PART OF THE GEM</p><h2>New arrivals. Special offers. Good finds.</h2><p>Join the Hidden Gem Fashion Hub WhatsApp community.</p><a class="btn" href="{{ group_link }}" target="_blank" rel="noopener">Join WhatsApp group ↗</a></section>
+{% endblock %}

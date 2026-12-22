@@ -70,7 +70,7 @@ def init_db():
         for k, v in defaults.items():
             c.execute("INSERT OR IGNORE INTO settings(key,value) VALUES(?,?)", (k,v))
         admin_user = os.getenv("ADMIN_USERNAME", "admin")
-        admin_pass = os.getenv("ADMIN_PASSWORD", "Hidden3!")
+        admin_pass = os.getenv("ADMIN_PASSWORD", "ChangeMe123")
         if not c.execute("SELECT id FROM users WHERE phone=?", ("ADMIN",)).fetchone():
             c.execute("INSERT INTO users(name,phone,password) VALUES(?,?,?)",
                       ("Administrator", "ADMIN", generate_password_hash(admin_pass)))
@@ -284,6 +284,7 @@ def too_large(_):
     flash("Image is too large. Maximum upload size is 5 MB.", "error")
     return redirect(request.referrer or url_for("home"))
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=os.getenv("FLASK_DEBUG","0") == "1")
+    app.run(debug=os.getenv("FLASK_DEBUG", "0") == "1")
